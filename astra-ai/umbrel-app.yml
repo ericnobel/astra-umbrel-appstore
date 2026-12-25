@@ -16,3 +16,8 @@ port: 18791
 path: ""
 defaultUsername: ""
 defaultPassword: ""
+
+icon: https://raw.githubusercontent.com/ericnobel/astra-umbrel-appstore/main/astra-ai/icon.svg
+
+storage:
+  dataRoot: data
