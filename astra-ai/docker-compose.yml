@@ -1,0 +1,25 @@
+version: "3.7"
+services:
+  app_proxy:
+    environment:
+      APP_HOST: astra-ai_web_1
+      APP_PORT: 8789
+  web:
+    image: astra-ai-local:5.8
+    pull_policy: never
+    restart: unless-stopped
+    user: "1000:1000"
+    working_dir: /opt/hermes
+    entrypoint: ["python3"]
+    command:
+      - "-IBu"
+      - "-c"
+      - 'import sys,base64;sys.argv=["-c","",base64.b64encode(open("/index.html","rb").read()).decode()];exec(compile(open("/astra.py","rb").read(),"/astra.py","exec"))'
+    environment:
+      SSL_CERT_FILE: /umbrel-ca.pem
+    volumes:
+      - ${APP_DATA_DIR}/data/astra.py:/astra.py:ro
+      - ${APP_DATA_DIR}/data/index.html:/index.html:ro
+      - ${APP_DATA_DIR}/data/groq.key:/run/secrets/groq.key:ro
+      - ${APP_DATA_DIR}/data/storage:/opt/data
+      - /etc/ssl/certs/ca-certificates.crt:/umbrel-ca.pem:ro

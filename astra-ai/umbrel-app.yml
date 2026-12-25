@@ -1,0 +1,18 @@
+manifestVersion: 1
+id: astra-ai
+category: ai
+name: Astra AI
+version: "5.8.0"
+tagline: Jouw persoonlijke Hybrid AI
+description: >-
+  Astra combineert online AI via Groq met
+  lokale AI en slimme netwerkbewaking.
+developer: Astra
+website: https://github.com/ericnobel/astra-umbrel-appstore
+repo: https://github.com/ericnobel/astra-umbrel-appstore
+support: https://github.com/ericnobel/astra-umbrel-appstore/issues
+dependencies: []
+port: 18791
+path: ""
+defaultUsername: ""
+defaultPassword: ""
